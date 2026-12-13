@@ -1,0 +1,137 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ce1026"><title>Bundesliga · Spieltag & Tabelle</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f2f5;color:#18202c;font:14px Arial,sans-serif;font-variant-numeric:tabular-nums}button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer;font-weight:700;touch-action:manipulation}button:disabled{opacity:.35}header{background:linear-gradient(112deg,#dd142a,#b80820);color:white}header>div,nav,main,footer{max-width:1060px;margin:auto}header>div,.flex,nav,.club,.line,.tools,footer{display:flex;align-items:center}header>div{height:62px;padding:0 16px;position:relative;overflow:hidden}header>div:before{content:'';position:absolute;inset:0 12% 0 42%;background:radial-gradient(circle at center,transparent 35px,#ffffff21 36px 37px,transparent 38px),linear-gradient(90deg,transparent 49.6%,#ffffff21 49.6% 50.4%,transparent 50.4%);transform:skew(-22deg);pointer-events:none}h1{font-size:23px;letter-spacing:-.9px;margin:0 10px;font-weight:900}header small{margin-left:auto;font-weight:bold;position:relative}#refresh,dialog button{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;margin-left:10px;background:#ffffff1a}#refresh:disabled svg{animation:rotate 1s linear infinite}@keyframes rotate{to{transform:rotate(360deg)}}.bar{background:white;box-shadow:0 2px 6px #16213413;position:sticky;top:0;z-index:1}nav button{flex:auto;height:45px;padding:0 4px;font-size:clamp(11px,3.15vw,14px);border-bottom:3px solid transparent;padding-top:3px}nav button.on{border-color:#d41027;color:#c10821}main,footer{padding:0 12px}.wrap{max-width:700px;margin:0 auto}.tools,.line,footer{justify-content:space-between}.tools{height:58px}.tools button,.tools select{height:40px;border-radius:8px;background:white;border:1px solid #dfe3e9}.tools button{width:46px;font-size:25px}.tools select{padding:0 12px;font-size:16px;border:0;background:transparent}section,dialog{background:white;border-radius:12px;box-shadow:0 1px 4px #17243712;margin-bottom:12px;overflow:hidden}h2,h3,p{margin:0}h2{font-size:17px;letter-spacing:-.4px}h3,.th,.label{font-size:11px;letter-spacing:.6px;text-transform:uppercase;font-weight:800;color:#526174}h3{padding:10px 14px;background:#e1e6ec}.match,.row,.rel{display:grid;align-items:center;width:100%;border-top:1px solid #ebedf0;padding:0 12px}.match{grid-template-columns:1fr 66px 1fr;min-height:60px;gap:12px}.club{gap:9px;text-align:left;overflow-wrap:anywhere;min-width:0}.home{justify-content:flex-end;text-align:right}.logo{width:29px;height:29px;flex:none;display:grid;place-items:center;position:relative;font-size:10px;letter-spacing:-.4px;font-weight:bold;color:#465267;background:#edf0f5;border-radius:50%}.logo img{position:absolute;width:100%;height:100%;object-fit:contain;inset:0}.score{display:block;color:white;background:#202733;border-radius:6px;line-height:32px;font-size:17px;white-space:nowrap}.future{background:#edf0f4;color:#344050;font-size:14px}.now{background:#ffdb34;color:#191d25}.live{font-size:10px;font-weight:900;letter-spacing:.6px;color:#c00920;display:block;margin:2px 0}.live:before{content:'● ';font-size:11px}.row{grid-template-columns:27px 24px minmax(0,1fr) 36px 41px 38px;min-height:43px;border-left:4px solid var(--zone,transparent);padding:0 9px 0 4px;text-align:center}.row .logo,.rel .logo{width:23px;height:23px}.row .club{font-size:13px}.th{min-height:33px;background:#e1e6ec}.th span:nth-child(3){text-align:left}.num{font-weight:400}.up{color:#087653}.down{color:#c50b24}.flat{color:#98a3b0}.legend{display:flex;flex-wrap:wrap;gap:9px 14px;font-size:12px}.legend span{border-left:4px solid var(--zone);padding-left:5px}.muted,footer{color:#59677a;font-size:12px;line-height:1.55}footer{margin-top:16px;padding-bottom:24px;flex-wrap:wrap;gap:6px}a{color:inherit}aside{display:none}.rel{grid-template-columns:32px 1fr 64px 21px;min-height:49px}.pick{background:#fff4d9;border-left:4px solid #eda600;padding-left:8px}.strip{padding:13px;background:#dcefe7;margin:8px 0;border-radius:8px;font-weight:bold;line-height:1.45}.drop{background:#fbe2e4}.filters{display:flex;gap:5px;margin:15px 0;flex-wrap:wrap}.filters button,#more,#today{border-radius:8px;padding:0 12px;min-height:41px;background:white;font-size:13px}.filters .on,#more{color:white;background:#c80e25}.story{padding:24px;border-top:4px solid #ce1026}.story h2{font-size:23px;margin:16px 0 8px}.story p{font-size:16px;line-height:1.5;margin:12px 0 22px}.story a{font-weight:bold;color:#bc0f23;display:inline-block;padding:10px 0}.label{color:#bd1026}dialog{border:none;margin:auto;width:min(94%,440px);padding:20px;max-height:85dvh;overflow:auto;color:inherit}dialog::backdrop{background:#10172499}dialog button{background:#eef1f5;font-size:22px;flex:none}.detail{padding:13px 0;border-bottom:1px solid #e8ebee;gap:10px}.detail b{white-space:nowrap}.center{text-align:center;padding:22px 0;font-size:21px;font-weight:800}.warn{color:#884702;background:#fff0cd;padding:10px;margin-top:10px;border-radius:7px}.pad{padding:22px}.link{color:#be0b22;font-size:13px;min-height:40px}
+@media(hover:hover){button.match:hover,button.row:hover,button.rel:hover,nav button:hover{background:#f5f7fb}}
+@media(max-width:520px){main,footer{padding-inline:8px}.match{padding:0 8px;gap:7px;grid-template-columns:1fr 55px 1fr;font-size:clamp(11px,3.4vw,14px);min-height:55px}.club{gap:5px}.logo{width:24px;height:24px}.row{min-height:37px}.filters button{padding:0 7px;font-size:12px}.score{font-size:15px}header>div{height:54px;padding-inline:10px}h1{font-size:21px}.tools{height:53px}h3{font-size:10px}.story{padding:18px}}
+@media(min-width:900px){.grid{display:grid;grid-template-columns:1.52fr 1fr;gap:22px}aside{display:block}aside .row{min-height:33px}aside .row .logo{width:20px;height:20px}.match{min-height:65px;font-size:16px}nav button{flex:0 1 152px}main{padding-top:7px}}
+</style>
+<header><div><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="white" stroke-width="1.7"><circle cx="16" cy="16" r="14"/><path fill="white" d="M16 10l6 4-2 7h-8l-2-7zM11 3l5 4 5-4M2 14l5-3-1-5M30 14l-5-3 1-5M6 26l4-1 2 4M26 26l-4-1-2 4"/><path d="M16 6v5M6 11l5 4m15-4-5 4M10 26l3-6m9 6-3-6"/></svg><h1>Bundesliga</h1><small id="season"></small><button id="refresh" aria-label="Aktualisieren" title="Aktualisieren"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 5v6h-6M21 11a9 9 0 1 0-2 7"/></svg></button></div></header>
+<div class="bar"><nav><button>SPIELTAG</button><button>TABELLE</button><button>RELEGATION</button><button>KABINE</button></nav></div>
+<main><div id="warning" role="status"></div><div id="view"></div></main>
+<footer><span id="stamp"></span><span><a href="https://www.openligadb.de/" target="_blank" rel="noopener">OpenLigaDB</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a></span></footer>
+<dialog id="modal"></dialog>
+<script>
+'use strict'
+const $=s=>document.querySelector(s),fmt=(d,o)=>new Date(d).toLocaleString('de-DE',{timeZone:'Europe/Berlin',...o}),clock=d=>fmt(d,{hour:'2-digit',minute:'2-digit'}),date=d=>fmt(d,{dateStyle:'full'}),day=d=>new Date(d).toLocaleDateString('sv-SE',{timeZone:'Europe/Berlin'}),year=()=>+day(Date.now()).slice(0,4)-(day(Date.now()).slice(5,7)<7),y=year(),key='liga5-'+y
+$('#season').textContent=y+'/'+String(y+1).slice(-2)
+let data,tab=0,chosen=0,busy=false,failed=true,detail=null,historyAt=0
+try{data=JSON.parse(localStorage.getItem(key))}catch{}
+const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),round=m=>m.group.groupOrderID,time=m=>m.matchDateTimeUTC,short=t=>({S04:'Schalke',HSV:'Hamburg'}[t.shortName]||t.shortName||t.teamName),old=()=>failed||Date.now()-data.at>125000
+function logo(t){let u=t.teamIconUrl||'',abbr=t.tla||t.shortName?.slice(0,3)||t.teamName.slice(0,3);return '<span class="logo">'+esc(abbr.toUpperCase())+(u.startsWith('https://')?'<img alt="" referrerpolicy="no-referrer" src="'+esc(u)+'" onload="this.parentNode.firstChild.textContent=\'\';this.parentNode.style.background=\'none\'" onerror="this.remove()">':'')+'</span>'}
+function club(t,h=false){let s=esc(short(t)),l=logo(t);return '<span class="club '+(h?'home':'')+'">'+(h?s+l:l+s)+'</span>'}
+const goals=m=>m.goals||[],result=m=>(m.matchResults||[]).find(r=>r.resultTypeID===2)
+function score(m){let r=result(m),g=goals(m).slice().sort((a,b)=>b.scoreTeam1+b.scoreTeam2-a.scoreTeam1-a.scoreTeam2)[0];if(g&&!m.matchIsFinished&&(!r||g.scoreTeam1+g.scoreTeam2>r.pointsTeam1+r.pointsTeam2))return [g.scoreTeam1,g.scoreTeam2];return r&&Number.isInteger(r.pointsTeam1)&&Number.isInteger(r.pointsTeam2)?[r.pointsTeam1,r.pointsTeam2]:null}
+function live(m){let dt=data.at-Date.parse(time(m));return !old()&&!m.matchIsFinished&&dt>=0&&dt<150*60000&&!!score(m)}
+function box(m){let s=score(m),l=live(m);return '<span><span class="score '+(l?'now':s?'':'future')+'">'+(s?s.join(' : '):m.matchIsFinished?'– : –':clock(time(m)))+'</span>'+(l?'<span class="live">LIVE</span>':!m.matchIsFinished&&Date.parse(time(m))<=data.at?'<small class="muted">'+(s?'Stand':'offen')+'</small>':'')+'</span>'}
+async function api(path){const res=await fetch('https://api.openligadb.de/'+path,{cache:'no-store',signal:AbortSignal.timeout(16000)});if(!res.ok)throw Error();return res.json()}
+async function refresh(force=false){
+ if(busy)return;if(year()!==y)return location.reload()
+ busy=true;$('#refresh').disabled=true
+ try{
+ let full=!data||force||Date.now()-historyAt>900000
+ let [group,a,b,all]=await Promise.all([api('getcurrentgroup/bl1'),api('getbltable/bl1/'+y),api('getbltable/bl2/'+y).catch(()=>null),full?api('getmatchdata/bl1/'+y):data.all])
+ if(!Array.isArray(all)||!all.length||a.length!==18||!a.every(t=>Number.isFinite(t.points)&&t.teamName))throw Error()
+ let n=group.groupOrderID
+ if(!all.some(m=>round(m)===n&&m.group.groupID===group.groupID))n=round(all.find(m=>!m.matchIsFinished)||all.at(-1))
+ if(!full){let fresh=await api('getmatchdata/bl1/'+y+'/'+n);if(!fresh.length||fresh.length!==all.filter(m=>round(m)===n).length)throw Error();all=all.filter(m=>round(m)!==n).concat(fresh)}
+ all.sort((a,b)=>Date.parse(time(a))-Date.parse(time(b)))
+ if(full)historyAt=Date.now()
+ const at=Date.now(),valid=b?.length===18
+ data={at,n,a,b:valid?b:data?.b,bat:valid?at:data?.bat,all};failed=false
+ try{localStorage.setItem(key,JSON.stringify(data))}catch{}
+ }catch{failed=true}
+ busy=false;$('#refresh').disabled=false;render()
+}
+const zones=['Champions League','Europa League','Conference League','Relegation','Abstieg'],colors=['#2871cf','#ec811a','#179963','#efb621','#d82d43'],zone=i=>i<4?0:i===4?1:i===5?2:i===15?3:i>=16?4:-1
+function calculate(before=false){
+ let rows=data.a.map((t,i)=>({id:t.teamId,p:0,d:0,g:0,i})),map=new Map(rows.map(t=>[t.id,t]))
+ for(let m of data.all){
+ if(before&&round(m)>=data.n)continue
+ let s=score(m);if(!s||(!m.matchIsFinished&&!live(m)))continue
+ let a=map.get(m.team1.teamId),b=map.get(m.team2.teamId);if(!a||!b)continue
+ let [x,z]=s;a.g+=x;b.g+=z;a.d+=x-z;b.d+=z-x;a.p+=x>z?3:x===z?1:0;b.p+=z>x?3:x===z?1:0
+ }
+ return rows.sort((a,b)=>b.p-a.p||b.d-a.d||b.g-a.g||(before?0:a.i-b.i))
+}
+function table(side=false){
+ let prev=calculate(true),check=calculate().every((r,i)=>r.id===data.a[i].teamId&&r.p===data.a[i].points)
+ return '<div class="tools"><h2>'+(side?'Tabelle':'Tabelle · '+data.n+'. Spieltag')+'</h2>'+(data.all.some(live)?'<span class="live">LIVE</span>':'')+(side?'<button class="link" style="width:auto;font-size:13px;border:0;background:none" onclick="go(1)">Details ›</button>':'')+'</div><section><div class="row th"><span>Pl.</span><span></span><span>Team</span><span>Sp.</span><span>Diff.</span><span>Pkt.</span></div>'+data.a.map((t,i)=>{
+ let j=prev.findIndex(p=>p.id===t.teamId),r=prev[j],v=data.n===1||prev.some(q=>q!==r&&q.p===r.p&&q.g===r.g&&q.d===r.d)?null:j-i
+ return '<button class="row" style="--zone:'+(colors[zone(i)]||'transparent')+'" onclick="openInfo(1,'+i+')"><span>'+(i+1)+'</span><span title="'+(v===null?'Kein eindeutiger Vergleich':'Vorher Platz '+(j+1))+'" class="'+(v>0?'up':v<0?'down':'flat')+'">'+(v>0?'↑':v<0?'↓':v===null?'·':'–')+'</span>'+club(t)+'<span class="num">'+t.matches+'</span><span class="num">'+(t.goalDiff>0?'+':'')+t.goalDiff+'</span><b>'+t.points+'</b></button>'
+ }).join('')+'</section><div class="legend">'+zones.map((z,i)=>'<span style="--zone:'+colors[i]+'">'+z+'</span>').join('')+'</div><p class="muted" style="margin-top:10px">Reguläre Startplätze · Trend zum Vorspieltag'+(!check&&!old()?'<br>Spielstände und Tabelle weichen ab. Angezeigt wird die OpenLigaDB-Tabelle.':'')+'</p>'
+}
+function games(){
+ let n=chosen||data.n,d='',s='<div class="tools"><button aria-label="Vorheriger Spieltag" '+(n===1?'disabled':'')+' onclick="pick('+(n-1)+')">‹</button><select aria-label="Spieltag wählen" onchange="pick(+this.value)">'+Array.from({length:34},(_,i)=>'<option value="'+(i+1)+'" '+(i+1===n?'selected':'')+'>'+(i+1)+'. Spieltag'+(i+1===data.n?' • aktuell':'')+'</option>').join('')+'</select><button aria-label="Nächster Spieltag" '+(n===34?'disabled':'')+' onclick="pick('+(n+1)+')">›</button></div>'
+ for(let m of data.all.filter(m=>round(m)===n)){
+ let next=date(time(m));if(next!==d){s+=(d?'</section>':'')+'<section><h3>'+next+'</h3>';d=next}
+ s+='<button class="match" onclick="openInfo(0,'+Number(m.matchID)+')">'+club(m.team1,true)+box(m)+club(m.team2)+'</button>'
+ }
+ return '<div class="grid"><div>'+s+(d?'</section>':'Noch keine Spiele gemeldet.')+(chosen?'<button class="link" onclick="pick(0)">↩ Zum aktuellen Spieltag</button><p class="muted">Termine können vorläufig sein.</p>':'<p class="muted">Deutsche Zeit · Termine können vorläufig sein · Tipp für Details</p>')+'</div><aside>'+ (matchMedia('(min-width:900px)').matches?table(true):'')+'</aside></div>'
+}
+function relegation(){
+ let a=data.a,b=data.b
+ function block(arr,k){let start=k===1?14:1;return '<section><h3>'+(k===1?'Bundesliga':'2. Bundesliga')+'</h3>'+arr.slice(start,start+3).map((t,i)=>'<button class="rel '+(i===1?'pick':'')+'" onclick="openInfo('+k+','+(i+start)+')"><span>'+(start+i+1)+'</span>'+club(t)+'<b>'+t.points+' Pkt.</b>'+(i===1?'<span>↕</span>':k===1&&i===2?'<span class="down">↓</span>':k===2&&!i?'<span class="up">↑</span>':'<span>–</span>')+'</button>').join('')+'</section>'}
+ const pair=(arr,i)=>esc(short(arr[i]))+' und '+esc(short(arr[i+1]))
+ return '<div class="tools"><h2>Wenn heute Schluss wäre</h2></div>'+block(a,1)+(b?block(b,2)+'<div class="strip" style="background:#fff1ce">↕ Relegation · '+esc(short(a[15]))+' gegen '+esc(short(b[2]))+'</div><div class="strip drop down">↓ '+pair(a,16)+' steigen in die 2. Bundesliga ab.</div><div class="strip up">↑ '+pair(b,0)+' steigen in die Bundesliga auf.</div>':'Tabelle der 2. Bundesliga derzeit nicht verfügbar.')
+}
+function openInfo(k,i){detail=[k,k?(k===1?data.a:data.b)[i].teamId:i];showInfo();$('#modal').showModal()}
+function showInfo(){
+ let [k,id]=detail,str='',title='',line=(a,b)=>'<div class="line detail"><span>'+a+'</span><b>'+b+'</b></div>'
+ if(!k){
+ let m=data.all.find(x=>x.matchID===id);if(!m)return
+ title=round(m)+'. Spieltag'
+ str='<p class="muted">'+date(time(m))+' · '+clock(time(m))+' Uhr</p><div class="match">'+club(m.team1,true)+box(m)+club(m.team2)+'</div><h3>'+(m.matchIsFinished?'Endstand':live(m)?'Live':'Spielinfo')+' · Tore</h3>'
+ str+=goals(m).slice().sort((a,b)=>a.scoreTeam1+a.scoreTeam2-b.scoreTeam1-b.scoreTeam2).map(g=>line((g.matchMinute>0?Number(g.matchMinute)+'′ · ':'')+esc(g.goalGetterName||'Nicht gemeldet')+(g.isPenalty?' (Elfmeter)':'')+(g.isOwnGoal?' (Eigentor)':''),Number(g.scoreTeam1)+' : '+Number(g.scoreTeam2))).join('')||'<p class="pad">Keine Torschützen gemeldet.</p>'
+ if(m.location?.locationStadium)str+='<p class="muted">'+esc(m.location.locationStadium)+'</p>'
+ }else{
+ let arr=k===1?data.a:data.b,t=arr.find(x=>x.teamId===id);if(!t)return
+ title=esc(t.teamName);str='<div class="center flex" style="gap:12px">'+logo(t)+(arr.indexOf(t)+1)+'. Platz · '+t.points+' Punkte</div>'+line('Siege / Remis / Niederlagen',[t.won,t.draw,t.lost].join(' / '))+line('Tore',t.goals+' : '+t.opponentGoals)
+ let next=k===1&&data.all.find(m=>Date.parse(time(m))>data.at&&[m.team1.teamId,m.team2.teamId].includes(id))
+ if(next)str+='<h3>Nächstes Spiel</h3>'+line(esc(short(next.team1))+' – '+esc(short(next.team2)),fmt(time(next),{day:'2-digit',month:'2-digit'})+' '+clock(time(next)))
+ }
+ $('#modal').innerHTML='<div class="line"><h2>'+title+'</h2><button aria-label="Schließen" onclick="document.querySelector(\'#modal\').close()">×</button></div>'+str
+}
+$('#modal').onclose=()=>detail=null
+const cats=['Alle','Fun Fact','Halbwissen','Klatsch','Social Media'],stories=[
+[1,'Neun Minuten reichen locker','Robert Lewandowski brauchte gegen Wolfsburg für fünf Tore genau 8 Minuten und 59 Sekunden. Eine Sekunde blieb also noch zum Jubeln.','Bundesliga.de','https://www.bundesliga.com/de/bundesliga/news/robert-lewandowski-fc-bayern-munchen-fuenf-tore-weltrekord-wolfsburg-7002'],
+[2,'Die Liga war noch keine Minute alt','58 Sekunden nach Anpfiff traf Timo Konietzka 1963 für Dortmund gegen Bremen. Damit war die Frage nach dem ersten Bundesliga-Torschützen erledigt.','Bundesliga.de','https://www.bundesliga.com/de/bundesliga/news/timo-konietzka-erstes-bundesliga-tor-60-jahre-bundesliga-24119'],
+[3,'Die nächste Ausrüstung ist da','Beim Münchner Mannschaftsfoto in Tracht feierte Ismael Saibari seine Lederhosen-Premiere. Immerhin ein Trikot, das man nicht nach 90 Minuten tauschen muss.','Öffentlich berichtet · Bundesliga · 25.08.2026','https://www.bundesliga.com/en/bundesliga/news/bayern-munich-oktoberfest-lederhosen-2026-38782'],
+[4,'Der Pokal schläft mit','Lionel Messi nimmt den WM-Pokal mit ins Bett. Endlich ein Foto, das die Platzfrage im argentinischen Mannschaftshotel klärt.','Lionel Messi · Instagram · 20.12.2022','https://www.instagram.com/p/CmYyND_OYMl/'],
+[1,'Der frühe Vogel trifft gegen Bayern','Augsburgs Robin Fellhauer brauchte gegen München weniger als neun Sekunden für sein Tor. Wer zum Anpfiff noch den Flaschenöffner suchte, hatte es verpasst.','Bundesliga.de','https://www.bundesliga.com/de/bundesliga/news/schnellstes-tor-rekord-bellarabi-volland-geschichte-historie-22839'],
+[2,'Früher Feierabend in Serie','Mit seinem neunten Bundesliga-Platzverweis zog Dominik Kohr im November 2025 an Luiz Gustavo und Jens Nowotny vorbei. Sechs davon sammelte er für Mainz.','Bundesliga.de','https://www.bundesliga.com/de/bundesliga/news/kohr-mit-neuem-bundesliga-rekord-34851'],
+[3,'Auswärtssieg, dann Wiesn','Am Tag nach dem 3:0 in Frankfurt ging es für die Bayern im Oktober 2025 aufs Oktoberfest. Gnabry, Tah und Bischof kamen fürs Gruppenbild in die Käfer-Schänke.','Öffentlich berichtet · FC Bayern · 05.10.2025','https://fcbayern.com/de/news/2025/10/traditioneller-wiesn-besuch-des-fc-bayern'],
+[4,'Zwei Zehner? Lieber zwei Könige','Cristiano Ronaldo und Lionel Messi über einem Schachbrett auf einem Koffer. Ein inszeniertes Werbefoto und das seltene Duell, bei dem beide die Hände benutzen dürfen.','Cristiano Ronaldo · Instagram · 19.11.2022','https://www.instagram.com/p/ClJqW1ZtmIl/']]
+let filter=0,offset=0
+function cabin(){
+ let list=stories.filter(r=>!filter||r[0]===filter),idx=(Date.parse(day(Date.now()))/86400000+offset)%list.length,[cat,title,p,source,url]=list[idx]
+ return '<div class="filters">'+cats.map((c,i)=>'<button class="'+(filter===i?'on':'')+'" onclick="filter='+i+';offset=0;render()">'+c+'</button>').join('')+'</div><section class="story"><div class="label">'+(offset%list.length?'Aus der Kabine':'Eintrag des Tages')+' · '+cats[cat]+(cat===4?' · Archivklassiker':'')+'</div><h2>'+title+'</h2><p>'+p+'</p><div class="muted">'+source+'</div><a target="_blank" rel="noopener noreferrer" href="'+url+'">'+(cat===4?'Original auf Instagram':'Zur Quelle')+' ↗</a></section><div class="line"><button id="today" onclick="offset=0;render()">Heute</button><button id="more" onclick="offset++;render()">Noch einer →</button></div>'
+}
+function go(i){tab=i;render();window.scrollTo(0,0)}
+function pick(i){chosen=i===data.n?0:i;render()}
+const stamp=d=>fmt(d,{day:'2-digit',month:'2-digit',year:'numeric'})+' · '+clock(d)+' Uhr'
+function render(){
+ document.querySelectorAll('nav button').forEach((b,i)=>{b.className=i===tab?'on':'';b.setAttribute('aria-pressed',i===tab);b.onclick=()=>go(i)})
+ let w=data&&old()?'Möglicherweise veraltet · Letzter Abruf '+stamp(data.at):!data&&!busy?'OpenLigaDB nicht erreichbar. Bitte oben erneut laden.':''
+ if(data&&tab===2&&data.bat!==data.at)w+=' 2. Bundesliga '+(data.bat?'möglicherweise veraltet · '+stamp(data.bat):'nicht verfügbar')
+ $('#warning').innerHTML=w?'<div class="warn">'+w+'</div>':''
+ $('#stamp').textContent=data?'Datenstand '+stamp(data.at):busy?'Daten werden geladen …':'Kein Datenstand'
+ $('#view').className=tab?'wrap':''
+ $('#view').innerHTML=tab===3?cabin():!data?'<div class="pad">'+(busy?'Spielplan und Tabellen werden geladen …':'Keine gespeicherten Spiele vorhanden.')+'</div>':tab===0?games():tab===1?table():relegation()
+ if(detail)showInfo()
+}
+matchMedia('(min-width:900px)').onchange=render
+$('#refresh').onclick=()=>refresh(true)
+let timer
+function schedule(){clearInterval(timer);timer=setInterval(()=>refresh(),document.hidden?900000:60000)}
+document.onvisibilitychange=()=>{schedule();if(!document.hidden){render();refresh()}}
+window.ononline=()=>refresh(true)
+async function start(){
+ if('serviceWorker' in navigator)try{
+ let reg=await navigator.serviceWorker.register('./sw.js')
+ let cached=await caches.match('./snapshot-'+y)
+ if(cached){let saved=await cached.json();if(saved.at>(data?.at||0)){data=saved;render()}}
+ if(reg.periodicSync)await reg.periodicSync.register('liga',{minInterval:900000})
+ }catch{}
+}
+refresh();render();schedule();start()
+</script></html>
