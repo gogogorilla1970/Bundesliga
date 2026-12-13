@@ -12,8 +12,10 @@ button,input,select{font-family:inherit}button{letter-spacing:-.25px}button:acti
 @media(min-width:900px){body{padding-bottom:10px}header>div{height:65px}header strong{font-size:27px}#leagues{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:445px}nav{position:static;background:transparent;box-shadow:none;padding:9px 12px 0;gap:6px;border:0}nav button,nav button.on{display:flex;gap:8px;justify-content:center;height:45px;font-size:14px;background:white}nav button.on{background:#0c5549;color:white}aside .row{min-height:32px}.match{min-height:60px}.grid{gap:16px}.row{min-height:40px}.wrap{max-width:760px}footer{padding-bottom:12px}}
 @media(max-width:370px){header small{display:none}.filters button{padding-inline:5px;font-size:11px}.club{font-size:11px}.match{padding-inline:5px;gap:5px}.logo{width:21px;height:21px}.row .club{font-size:11px}.tools select{font-size:13px}.row{grid-template-columns:22px 19px minmax(0,1fr) 28px 36px 32px}.small{padding-inline:6px}#leagues button{font-size:12px}}
 @media(max-width:899px) and (max-height:760px){header>div{height:45px}#leagues{padding-bottom:6px}#leagues button{height:33px}.match{min-height:42px}h3{padding-block:5px}.tools{height:44px}.rank{padding-block:5px}.row{min-height:35px}.filters{margin:5px 0}.score{line-height:26px}.rank small{font-size:10px}}
+#theme{color:#fff;font-size:21px;padding:0;width:33px;height:40px;margin-left:4px}#refresh{margin-left:2px}.bingo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.bingo button{background:white;border:1px solid var(--edge);border-radius:8px;min-height:clamp(74px,11dvh,102px);padding:4px;font-size:clamp(10px,2.85vw,14px);line-height:1.22;hyphens:auto;overflow-wrap:anywhere}.bingo button.checked{background:#09695b;color:white}.bingo button.win{background:#ffde60;color:#152e2a}#bookmark{flex:none}.night{color-scheme:dark;--paper:#0c1a20;--ink:#edf8f7;--edge:#2a4149;--teal:#91edc0}
+.night :is(section,nav,nav button,dialog,.menu button,.filters button,.field,.small,.rank,.tools button,.bingo button:not(.checked,.win),#today,.videoList button){background:#162b32;color:var(--ink)}.night :is(.filters .on,nav button.on,.small.primary,.videoList .on){background:#126455;color:white}.night :is(h3,.th,.fav,.future,dialog button,.calc input){background:#213f46;color:#e4fffa}.night :is(.muted,footer,.menu small,.rank small){color:#b2c9cd}.night :is(.match,.row,.rel,.detail,.pair,.rank){border-top-color:#294247;border-bottom-color:#294247}.night :is(.fav .club,.up){color:#92efbd}.night .down{color:#ffa3a7}.night :is(.pick,.strip,.strip.up,.strip.down,.warn){color:#142d30}.night .pick .club{color:#142d30}.night .logo img{background:#fff;border-radius:4px}.night .score:not(.now,.future,.tip){background:#34555d}.night button.match:hover,.night button.row:hover{background:#224149}.night .tools select{color:#f3fff8}.night .tools option{background:#162b32}.night .hero{background:#11463e}
 </style>
-<header><div><svg width="32" height="32" viewBox="0 0 32 32" fill="#9ef5c0" aria-hidden="true"><path d="M7 4h22l-3 6H4zm-4 9h20l-3 6H0zm5 9h9l-3 6H5z"/></svg><strong>Flutlicht</strong><small id="season"></small><span id="stamp"></span><button id="refresh" aria-label="Aktualisieren" title="Aktualisieren"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 5v6h-6M21 11a9 9 0 1 0-2 7"/></svg></button></div><div id="leagues"></div></header>
+<header><div><svg width="32" height="32" viewBox="0 0 32 32" fill="#9ef5c0" aria-hidden="true"><path d="M7 4h22l-3 6H4zm-4 9h20l-3 6H0zm5 9h9l-3 6H5z"/></svg><strong>Flutlicht</strong><small id="season"></small><span id="stamp"></span><button id="theme" onclick="setNight(!document.documentElement.classList.contains('night'))"></button><button id="refresh" aria-label="Aktualisieren" title="Aktualisieren"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 5v6h-6M21 11a9 9 0 1 0-2 7"/></svg></button></div><div id="leagues"></div></header>
 <nav></nav><main><div id="warning" role="status"></div><div id="view"></div></main>
 <footer><span id="foot"></span><span><a href="https://www.openligadb.de/" target="_blank" rel="noopener">OpenLigaDB</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a></span></footer>
 <dialog id="modal"></dialog>
@@ -37,7 +39,7 @@ let tips=read('fl-tips'+y,{}),stars=read('fl-stars',{}),near={},loading={},mem={
 const maxDay=()=>L===3?38:34,league=l=>'bl'+l,matchId=m=>m.matchID,team=id=>data.a.find(t=>t.teamId===+id),has=(m,id)=>m.team1.teamId==id||m.team2.teamId==id,star=t=>t.teamId===stars[L],done=m=>m.matchIsFinished&&!!score(m),signed=n=>n>0?'+'+n:n
 function changeLeague(l){
  if(l===L)return
- L=l;save('fl-league',L);data=mem[L]||read(keyFor(L),null);seq++;busy=false;failed=true;historyAt=chosen=calcDay=page=mode=scope=period=scorerTeam=0;calcTable=false;teamA=teamB=null;video=(L-1)*2;pair=L===3?2:1;if(tab===6)loadPair();refresh(true);render();scrollTo(0,0)
+ quiz=[];L=l;save('fl-league',L);data=mem[L]||read(keyFor(L),null);seq++;busy=false;failed=true;historyAt=chosen=calcDay=page=mode=scope=period=scorerTeam=0;calcTable=false;teamA=teamB=null;video=(L-1)*2;pair=L===3?2:1;if(tab===6)loadPair();refresh(true);render();scrollTo(0,0)
 }
 async function refresh(force=false){
  if(busy)return;if(year()!==y)return location.reload()
@@ -111,7 +113,7 @@ function scheduleGames(calc=false){
  }
  return s+(d?'</section>':'Keine Spiele gemeldet.')+(n!==data.n?'<button class="link" onclick="pick('+data.n+')">↩ Aktueller Spieltag</button>':'')+(calc&&!pending.length?'<p class="muted">Dieser Spieltag ist abgeschlossen.</p>':'')
 }
-function games(){return '<div class="grid"><div>'+scheduleGames()+'<p class="muted">Deutsche Zeit · Termine teils vorläufig · Tipp für Spieldetails</p></div><aside>'+(wide.matches?table(true):'')+'</aside></div>'}
+function games(){return '<div class="grid"><div>'+scheduleGames()+'<div class="line"><small class="muted">Deutsche Zeit · Termine vorläufig</small><button class="link" onclick="go(8)">Kabine ›</button><button class="link" onclick="go(10)">Bingo &amp; Quiz ›</button></div></div><aside>'+(wide.matches?table(true):'')+'</aside></div>'}
 function modal(title,body){let el=$('#modal');detail=null;el.innerHTML='<div class="line"><h2>'+esc(title)+'</h2><button aria-label="Schließen" onclick="closeBox()">×</button></div>'+body;if(!el.open)el.showModal()}
 function closeBox(){$('#modal').close()}
 function predictions(){return data.all.filter(m=>!m.matchIsFinished&&tips[m.matchID])}
@@ -203,10 +205,108 @@ const cats=['Alle','Fun Fact','Halbwissen','Klatsch','Social Media'],stories=[
 [2,'Früher Feierabend in Serie','Mit seinem neunten Bundesliga-Platzverweis zog Dominik Kohr im November 2025 an Luiz Gustavo und Jens Nowotny vorbei. Sechs davon sammelte er für Mainz.','Bundesliga.de','https://www.bundesliga.com/de/bundesliga/news/kohr-mit-neuem-bundesliga-rekord-34851'],
 [3,'Auswärtssieg, dann Wiesn','Am Tag nach dem 3:0 in Frankfurt ging es für die Bayern im Oktober 2025 aufs Oktoberfest. Gnabry, Tah und Bischof kamen fürs Gruppenbild in die Käfer-Schänke.','Öffentlich berichtet · FC Bayern · 05.10.2025','https://fcbayern.com/de/news/2025/10/traditioneller-wiesn-besuch-des-fc-bayern'],
 [4,'Zwei Zehner? Lieber zwei Könige','Cristiano Ronaldo und Lionel Messi über einem Schachbrett auf einem Koffer. Ein inszeniertes Werbefoto und das seltene Duell, bei dem beide die Hände benutzen dürfen.','Cristiano Ronaldo · Instagram · 19.11.2022','https://www.instagram.com/p/ClJqW1ZtmIl/']]
-let filter=0,offset=0
+        const BINGO_PHRASES = [
+            "Der Pokal hat eigene Gesetze",
+            "Hinten kackt die Ente",
+            "Wir denken von Spiel zu Spiel",
+            "Da war heute mehr drin",
+            "Aluminium-Pech!",
+            "Ein klassisches 6-Punkte-Spiel",
+            "Erste Halbzeit verschlafen",
+            "Der Ball wollte einfach nicht rein",
+            "Zwei völlig verschiedene Halbzeiten",
+            "Mund abputzen, weitermachen",
+            "Der Schiri hatte keine klare Linie",
+            "Wir müssen die Köpfe hochnehmen",
+            "Das Ergebnis spiegelt nicht das Spiel wider",
+            "Im letzten Drittel fehlte die Gier",
+            "Eine englische Woche steckt in den Knochen",
+            "Der Rasen war extrem schwer bespielbar",
+            "Fußball ist ein Ergebnissport",
+            "Wir haben uns selbst geschlagen",
+            "Am Ende hat die Kraft gefehlt",
+            "VAR-Entscheidung sehr unglücklich"
+        ];
+
+        const EXCUSES = {
+            trainer: [
+                "„Wenn man sich die xGoals-Werte anschaut, gewinnen wir dieses Spiel 4:1. Dass wir 0:3 verlieren, liegt einzig an der fehlenden Luftfeuchtigkeit im Strafraum.“",
+                "„Wir hatten unter der Woche 42 Minuten weniger Regeneration als der Gegner – im modernen Hochgeschwindigkeitsfußball sind das Welten.“",
+                "„Ich mache meiner Mannschaft keinen Vorwurf. Der Gegner hat einfach extrem destruktiv verteidigt, indem er immer einen Spieler zwischen Ball und Tor gestellt hat.“"
+            ],
+            torwart: [
+                "„Der Ball hat in der Luft dreimal geflattert wie ein Luftballon im Orkan. Den hält nicht mal Manuel Neuer in seiner Prime.“",
+                "„Ich habe dem Verteidiger noch ‚Leo!‘ zugerufen, aber durch die Stadionmusik in der 78. Minute war die Akustik komplett verzerrt.“",
+                "„Das Flutlicht stand heute im exakt falschen Winkel zum Fünfmeterraum, ich war beim Abschluss komplett geblendet.“"
+            ],
+            kapitaen: [
+                "„Wir haben 90 Minuten alles reingeworfen, haben gefightet, haben geackert – am Ende fehlten uns einfach diese berühmten zwei Prozent im Zweikampf.“",
+                "„Wenn du unten drinstehst, springt dir so ein Ball eben vom Schienbein an den Innenpfosten und raus, statt rein. Das ist reine Kopfsache.“",
+                "„Wir müssen jetzt nicht alles schlechtreden, nur weil wir die letzten fünf Spiele nicht gewonnen haben. Die Stimmung in der Kabine ist top!“"
+            ],
+            manager: [
+                "„Wir werden das Spiel in aller Ruhe und knallhart analysieren. Aber Schnellschüsse wird es mit uns nicht geben – der Trainer genießt unser vollstes Vertrauen (bis Sonntag).“",
+                "„Man muss auch mal die wirtschaftlichen Rahmenbedingungen sehen: Andere Vereine haben ganz andere Möglichkeiten auf dem Transfermarkt.“",
+                "„Die Doppelbelastung aus Bundesliga und DFB-Pokal-Zweitrunden-Aus hat uns im November Substanz gekostet.“"
+            ]
+        };
+
+const rand=n=>Math.floor(Math.random()*n)
+function shuffle(list){let x=list.slice();for(let i=x.length-1;i>0;i--){let j=rand(i+1);[x[i],x[j]]=[x[j],x[i]]}return x}
+function setNight(v){document.documentElement.classList.toggle('night',v);let b=$('#theme');b.textContent=v?'☀':'☾';b.title=v?'Hellmodus':'Dunkelmodus';b.setAttribute('aria-label',b.title);save('fl-dark',v)}
+setNight(read('fl-dark',false))
+let marked=new Set(read('fl-bookmarks',[])),filter=0,offset=0
+function mark(i){if(marked.has(i))marked.delete(i);else marked.add(i);save('fl-bookmarks',[...marked]);if(filter===5&&!marked.size){filter=0;offset=0}render()}
+function setFilter(i){filter=i;offset=0;render()}
 function cabin(){
- let list=stories.filter(r=>!filter||r[0]===filter),idx=(Date.parse(day(Date.now()))/86400000+offset)%list.length,[cat,title,p,source,url]=list[idx]
- return '<div class="filters">'+cats.map((c,i)=>'<button class="'+(filter===i?'on':'')+'" onclick="filter='+i+';offset=0;render()">'+c+'</button>').join('')+'</div><section class="story"><div class="label">'+(offset%list.length?'Aus der Kabine':'Eintrag des Tages')+' · '+cats[cat]+(cat===4?' · Archivklassiker':'')+'</div><h2>'+title+'</h2><p>'+p+'</p><div class="muted">'+source+'</div><a target="_blank" rel="noopener noreferrer" href="'+url+'">'+(cat===4?'Original auf Instagram':'Zur Quelle')+' ↗</a></section><div class="line"><button id="today" onclick="offset=0;render()">Heute</button><button id="more" onclick="offset++;render()">Noch einer →</button></div>'
+ let list=stories.map((_,i)=>i).filter(i=>!filter||(filter===5?marked.has(i):stories[i][0]===filter))
+ let s=filters([...cats,'★ '+marked.size],filter,'setFilter')
+ if(!list.length)return s+'<section class="pad">Noch nichts gemerkt. Mit ☆ speicherst du einen Beitrag auf diesem Gerät.</section>'
+ let idx=list[(Date.parse(day(Date.now()))/86400000+offset)%list.length],[cat,title,p,source,url]=stories[idx]
+ return s+'<section class="story"><div class="line"><div class="label">'+(offset%list.length?'Kabine':'Heute')+' · '+cats[cat]+(cat===4?' · Archiv':'')+'</div><button class="small" id="bookmark" onclick="mark('+idx+')">'+(marked.has(idx)?'★ Gemerkt':'☆ Merken')+'</button></div><h2>'+title+'</h2><p>'+p+'</p><div class="muted">'+source+'</div><a target="_blank" rel="noopener noreferrer" href="'+url+'">'+(cat===4?'Original auf Instagram':'Zur Quelle')+' ↗</a></section><div class="line"><button id="today" onclick="offset=0;render()">Heute</button><button class="small" id="random" '+(list.length<2?'disabled':'')+' onclick="offset+=1+rand('+(list.length-1)+');render()">Zufall</button><button id="more" '+(list.length<2?'disabled':'')+' onclick="offset++;render()">Noch einer →</button></div><button class="link" onclick="go(10)">Zum Phrasen-Bingo und Quiz ›</button>'
+}
+let funMode=0,role=0,quote=0,board=read('fl-bingo',null)||{cards:shuffle(BINGO_PHRASES).slice(0,16),hits:[],sum:0}
+const linesB=[[0,5,10,15],[3,6,9,12]]
+for(let n=0;n<4;n++){linesB.push([0,1,2,3].map(i=>4*n+i),[0,1,2,3].map(i=>n+4*i))}
+function hit(i){
+ if(i===-1){board.cards=shuffle(BINGO_PHRASES).slice(0,16);board.hits=[]}
+ else if(i===-2){board.sum=0;board.hits=[]}
+ else if(board.hits.includes(i)){board.hits=board.hits.filter(x=>x!==i);board.sum-=3}
+ else{board.hits.push(i);board.sum+=3}
+ save('fl-bingo',board);render()
+}
+function bingo(){
+ let winners=new Set(linesB.filter(line=>line.every(i=>board.hits.includes(i))).flat())
+ return '<div class="line info"><b>'+(winners.size?'BINGO!':'Phrasenschwein')+'</b><b>'+board.sum+' € Spielgeld</b></div><div class="bingo">'+board.cards.map((s,i)=>'<button aria-pressed="'+board.hits.includes(i)+'" class="'+(winners.has(i)?'win':board.hits.includes(i)?'checked':'')+'" onclick="hit('+i+')">'+esc(s)+'</button>').join('')+'</div><div class="line statshead"><button class="small" onclick="hit(-2)">Kasse leeren</button><button class="small primary" onclick="hit(-1)">Neu mischen</button></div><p class="muted">Gehörte Floskel antippen. Jede zählt 3 € Spielgeld. Vier in einer Reihe gewinnen, auch diagonal. Erneut tippen macht die Markierung rückgängig.</p>'
+}
+let quiz=[],qpos=0,points=0,answer=null
+function makeQuiz(){
+ let pool=[[0,'Lewandowski brauchte für seine fünf Treffer gegen Wolfsburg über zehn Minuten.',false],[1,'Das erste Tor der Bundesliga fiel schon in der ersten Minute.',true],[4,'Robin Fellhauer traf gegen Bayern nach weniger als neun Sekunden.',true],[5,'Dominik Kohr kassierte seine ersten neun Bundesliga-Platzverweise alle für Mainz.',false]].map(([i,q,yes])=>({q,yes,why:stories[i][2],url:stories[i][4]}))
+ if(data){
+ let played=shuffle(data.all.filter(m=>done(m)&&score(m)[0]!==score(m)[1]))
+ for(let m of played.slice(0,6)){
+ let yes=!!rand(2),[a,b]=score(m),winner=(a>b)===yes?m.team1:m.team2
+ pool.push({q:short(winner)+' gewann am '+round(m)+'. Spieltag gegen '+short(winner===m.team1?m.team2:m.team1)+'.',yes,why:names[L]+' · '+date(time(m))+' · '+short(m.team1)+' '+a+' : '+b+' '+short(m.team2),url:'https://api.openligadb.de/getmatchdata/bl'+L+'/'+y+'/'+round(m)})
+ }}
+ quiz=shuffle(pool);qpos=points=0;answer=null
+}
+function guess(v){if(answer!==null)return;answer=v;if(v===quiz[qpos].yes)points++;render()}
+function nextQ(){answer=null;if(++qpos===quiz.length)makeQuiz();render()}
+function quizView(){
+ if(!quiz.length)makeQuiz()
+ let t=quiz[qpos]
+ return '<section class="story"><div class="line label"><span>Fakt oder Fake? · '+(qpos+1)+'/'+quiz.length+'</span><span>'+points+' richtig</span></div><h2>'+esc(t.q)+'</h2>'+(answer===null?'<div class="filters"><button class="on" onclick="guess(true)">Stimmt</button><button onclick="guess(false)">Quatsch</button></div>':'<b>'+(answer===t.yes?'Richtig!':'Daneben!')+'</b><p>'+esc(t.why)+'</p><div class="line"><a href="'+t.url+'" target="_blank" rel="noopener">Quelle ↗</a><button class="small primary" onclick="nextQ()">'+(qpos===quiz.length-1?'Neue Runde':'Weiter →')+'</button></div>')+'</section>'
+}
+function chooseRole(i){role=i;quote=rand(3);render()}
+function pressRoom(){return filters(['Trainer','Torwart','Kapitän','Vorstand'],role,'chooseRole')+'<section class="story"><div class="label">Satire · Fiktives Interview</div><h2>Woran hat’s gelegen?</h2><p>'+esc(Object.values(EXCUSES)[role][quote])+'</p><button class="small primary" onclick="quote=(quote+1+rand(2))%3;render()">Nächste Ausrede</button></section>'}
+function setFun(i){funMode=i;render()}
+function fun(){return filters(['Bingo','Quiz','Pressekonferenz'],funMode,'setFun')+[bingo,quizView,pressRoom][funMode]()}
+let rivals=[]
+function oracle(){
+ let [a,b]=rivals,roll=()=>rand(3)+rand(2),x=roll(),z=roll(),u=roll(),v=roll(),d=x+v-z-u
+ let winner=d===0?rand(2):d<0?1:0
+ let row=(h,a,x,y)=>'<div class="match">'+club(h,true)+'<span class="score" style="text-align:center">'+x+' : '+y+'</span>'+club(a)+'</div>'
+ modal('Relegations-Orakel','<p class="info">Zufallssimulation · ohne Einfluss auf Tabelle und Tipps</p><h3>Hinspiel</h3>'+row(a,b,x,z)+'<h3>Rückspiel</h3>'+row(b,a,u,v)+'<div class="strip">'+esc(short(rivals[winner]))+' gewinnt '+(d===0?'im simulierten Elfmeterschießen':'mit insgesamt '+Math.max(x+v,z+u)+' : '+Math.min(x+v,z+u))+'.</div><button class="small primary" onclick="oracle()">Erneut ausspielen</button>')
 }
 let pair=L===3?2:1
 async function loadPair(force=false){
@@ -226,7 +326,7 @@ function rel(){
  if(!a||!b)return s+'<p class="pad">'+(o?.bad||near[pair+1]?.bad?'Tabelle nicht verfügbar. Oben neu laden.':'Tabelle wird geladen …')+'</p>'
  if(L!==pair&&L!==pair+1&&(near[pair+1]?.bad||near[pair+1]?.at<o?.at))o=near[pair+1];let valid=b.filter(t=>!(/ II$/.test(t.teamName)||/ II$/.test(t.shortName)))
  function block(arr,top){let t=top?a[15]:valid[2],i=arr.indexOf(t);return '<section><h3>'+names[top?pair:pair+1]+'</h3>'+arr.slice(i-1,i+2).map((x,j)=>'<div class="rel '+(j===1?'pick':'')+'"><b>'+(i+j)+'</b>'+club(x)+'<b>'+x.points+' Pkt.</b>'+(j===1?'↕':top&&j===2?'↓':!top&&!j?'↑':'–')+'</div>').join('')+'</section>'}
- return s+(o?.bad||Date.now()-o?.at>125000?'<p class="warn">Tabelle möglicherweise veraltet · '+stamp(o.at)+'</p>':'')+block(a,true)+block(b,false)+'<p class="muted">Wenn heute Schluss wäre'+(pair===2?' · Zweitvertretungen übersprungen':'')+'</p><div class="strip" style="background:#fff1ce">↕ '+esc(short(a[15]))+' gegen '+esc(short(valid[2]))+'</div><div class="strip drop down">↓ '+esc(short(a[16]))+' und '+esc(short(a[17]))+' steigen ab.</div><div class="strip up">↑ '+esc(short(valid[0]))+' und '+esc(short(valid[1]))+' steigen auf.</div>'
+ rivals=[a[15],valid[2]];return s+(o?.bad||Date.now()-o?.at>125000?'<p class="warn">Tabelle möglicherweise veraltet · '+stamp(o.at)+'</p>':'')+block(a,true)+block(b,false)+'<p class="muted">Wenn heute Schluss wäre'+(pair===2?' · Zweitvertretungen übersprungen':'')+'</p><div class="strip" style="background:#fff1ce">↕ '+esc(short(a[15]))+' gegen '+esc(short(valid[2]))+'</div><div class="strip drop down">↓ '+esc(short(a[16]))+' und '+esc(short(a[17]))+' steigen ab.</div><div class="strip up">↑ '+esc(short(valid[0]))+' und '+esc(short(valid[1]))+' steigen auf.</div><button class="small primary" style="width:100%" onclick="oracle()">Relegationsduell simulieren →</button>'
 }
 const videos=[['4jVASULsLYE','FC Bayern München','Lewandowski · Fünf Tore in neun Minuten'],['VDCqZ6pduug','sportstudio fußball','Leverkusen gegen Bremen · Meister 2024'],['M5DEfiZ7LTo','HSV','Die letzten Spiele vor dem Aufstieg'],['NTlap0wCe3c','SWR Aktuell','Was bringt der Aufstieg für Ulm?'],['z99gGgjDqPY','MAGENTA SPORT','Saarbrücken gegen Dresden'],['x5HPhYv-Giw','MAGENTA SPORT','Dresden gegen Saarbrücken']]
 function cinema(){
@@ -242,9 +342,9 @@ function myClub(){
 }
 function setStar(id){stars[L]=id;save('fl-stars',stars);render()}
 const icons=['M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M8 15h2m4 0h2','M3 5h18v14H3zM3 10h18M3 15h18M9 5v14','M7 3h10v6a5 5 0 0 1-10 0zM7 5H3q0 7 5 6m9-6h4q0 7-5 6m-4 3v6m-5 1h10','M4 20V10m5 10V4m6 16v-7m5 7V7','M5 2h14v20H5zM8 6h8m-8 5h1m3 0h1m3 0h.1M8 16h1m3 0h1m3 0h.1','M4 12h1m6 0h1m6 0h1','M7 20V4L3 8m4-4 4 4m6-4v16l4-4m-4 4-4-4','M3 5h18v14H3zM10 9l5 3-5 3z','M3 4h18v13H9l-5 4zM8 9h8m-8 4h4','M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z']
-const labels=['Spieltag','Tabelle','Torjäger','Analyse','Rechner','Mehr','Relegation','Videothek','Kabine','Mein Verein']
+const labels=['Spieltag','Tabelle','Torjäger','Analyse','Rechner','Mehr','Relegation','Videothek','Kabine','Mein Verein','Spielpause']
 const icon=i=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(i===5?3:1.8)+'" stroke-linejoin="round" stroke-linecap="round"><path d="'+icons[i]+'"/></svg>'
-function menu(){return '<div class="menu">'+[9,7,6,8].map(i=>'<button onclick="go('+i+')">'+icon(i)+'<span>'+labels[i]+'<small>'+({9:team(stars[L])?esc(short(team(stars[L]))):'Favorit und nächste Spiele',7:'Sechs Videos aus dem Fußballarchiv',6:'Aufstieg und Abstieg',8:'Fun Facts, Klatsch und Social Media'})[i]+'</small></span></button>').join('')+'</div>'}
+function menu(){return '<div class="menu">'+[9,10,8,7,6].map(i=>'<button onclick="go('+i+')">'+icon(i===10?2:i)+'<span>'+labels[i]+'<small>'+({9:team(stars[L])?esc(short(team(stars[L]))):'Favorit und nächste Spiele',7:'Sechs Videos aus dem Fußballarchiv',10:'Bingo, Quiz und Pressekonferenz',6:'Aufstieg, Abstieg und Orakel',8:'Fun Facts, Klatsch und Social Media'})[i]+'</small></span></button>').join('')+'</div>'}
 function go(i){tab=i;page=0;mode=0;if(i===6){pair=L===3?2:1;loadPair()}if(i===4&&!calcDay)calcDay=round(data?.all.find(m=>!m.matchIsFinished)||{group:{groupOrderID:data?.n||1}});render();scrollTo(0,0)}
 function statusLine(){
  $('#stamp').textContent=data?'Stand '+clock(data.at):busy?'Lade …':'Offline'
@@ -257,7 +357,7 @@ function render(){
  $('nav').innerHTML=labels.slice(0,6).map((s,i)=>'<button class="'+(i===Math.min(tab,5)?'on':'')+'" onclick="go('+i+')">'+icon(i)+s+'</button>').join('')
  $('#view').className=tab?'wrap':''
  let start=tab>5?'<div class="line"><button class="link" onclick="go(5)">‹ Mehr</button><h2>'+labels[tab]+'</h2></div>':''
- $('#view').innerHTML=start+(!data&&![5,7,8].includes(tab)?'<p class="pad">'+(busy?'Spielplan und Tabellen werden geladen …':'Keine gespeicherten Spiele vorhanden.')+'</p>':[games,table,scorers,stats,calc,menu,rel,cinema,cabin,myClub][tab]())
+ $('#view').innerHTML=start+(!data&&![5,7,8,10].includes(tab)?'<p class="pad">'+(busy?'Spielplan und Tabellen werden geladen …':'Keine gespeicherten Spiele vorhanden.')+'</p>':[games,table,scorers,stats,calc,menu,rel,cinema,cabin,myClub,fun][tab]())
  if(detail)showInfo()
 }
 wide.onchange=()=>{if(!$('#player iframe'))render()}
